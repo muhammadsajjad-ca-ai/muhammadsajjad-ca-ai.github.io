@@ -10,14 +10,14 @@
 <meta property="og:url" content="https://sajjadahmed123ca-ai.github.io/">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
-<body>
 <title>Muhammad Sajjad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js" defer></script>
 <style>
-/* Layout: a single-column "ledger" — each section is an account heading with a left label column and a right entries column; collapses to one column on phones. */
+/* Layout: navy masthead + sticky section menu; body sections use a label column and an entries column; navy footer. One column on phones. */
 :root {
   --bg: #f6f7f9;
   --surface: #ffffff;
@@ -26,12 +26,11 @@
   --rule: #dde2ea;
   --accent: #1d4ed8;
   --accent-soft: #e8eefb;
-  --gold: #64748b;
-  --hero-bg: #0f1f3d;
-  --hero-ink: #ffffff;
-  --hero-muted: #b8c4d9;
-  --hero-chip: rgba(255,255,255,0.10);
-  --hero-line: rgba(255,255,255,0.22);
+  --navy: #0f1f3d;
+  --on-navy: #ffffff;
+  --on-navy-muted: #b8c4d9;
+  --navy-chip: rgba(255,255,255,0.10);
+  --navy-line: rgba(255,255,255,0.22);
   --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -39,17 +38,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1220; --surface: #111a2c; --ink: #e5e9f0; --muted: #9aa5b8;
-    --rule: #22304a; --accent: #7aa2f7; --accent-soft: #17264a; --gold: #8b97ab;
-    --hero-bg: #0a1730; --hero-ink: #ffffff; --hero-muted: #a9b6cf;
-    --hero-chip: rgba(255,255,255,0.08); --hero-line: rgba(255,255,255,0.18);
+    --rule: #22304a; --accent: #7aa2f7; --accent-soft: #17264a;
+    --navy: #0a1730; --on-navy: #ffffff; --on-navy-muted: #a9b6cf;
+    --navy-chip: rgba(255,255,255,0.08); --navy-line: rgba(255,255,255,0.18);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b1220; --surface: #111a2c; --ink: #e5e9f0; --muted: #9aa5b8;
-  --rule: #22304a; --accent: #7aa2f7; --accent-soft: #17264a; --gold: #8b97ab;
-  --hero-bg: #0a1730; --hero-ink: #ffffff; --hero-muted: #a9b6cf;
-  --hero-chip: rgba(255,255,255,0.08); --hero-line: rgba(255,255,255,0.18);
+  --rule: #22304a; --accent: #7aa2f7; --accent-soft: #17264a;
+  --navy: #0a1730; --on-navy: #ffffff; --on-navy-muted: #a9b6cf;
+  --navy-chip: rgba(255,255,255,0.08); --navy-line: rgba(255,255,255,0.18);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -57,115 +56,168 @@ body {
   background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 16px; line-height: 1.6;
 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy); }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .wrap {
-  max-width: 1040px; margin: 0 auto;
+  max-width: 1080px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ico { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; }
 
-/* Hero */
-.hero { padding-block: 64px 48px; background: var(--hero-bg); color: var(--hero-ink); }
-.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); }
-.hero h1 { font-size: clamp(40px, 7vw, 68px); font-weight: 600; letter-spacing: -0.02em; margin-top: 10px; }
+/* Sticky menu */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--navy); border-bottom: 1px solid var(--navy-line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--on-navy); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 16px; white-space: nowrap; }
+.mono-mark { width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--navy-line); display: grid; place-items: center; font-size: 13px; letter-spacing: .04em; background: var(--navy-chip); }
+.menu { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.menu a { color: var(--on-navy-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 6px; }
+.menu a:hover { color: var(--on-navy); background: var(--navy-chip); }
+
+/* Masthead */
+.hero { padding-block: 56px 52px; background: var(--navy); color: var(--on-navy); }
+.hero-grid { display: grid; grid-template-columns: 1fr 290px; gap: 40px; align-items: end; }
+.hero-grid > div { min-width: 0; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--on-navy-muted); }
+.hero h1 { font-size: clamp(40px, 7vw, 66px); font-weight: 600; letter-spacing: -0.02em; margin-top: 10px; }
 .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
-.roles li { background: var(--hero-chip); border: 1px solid var(--hero-line); color: var(--hero-ink); font-weight: 500; font-size: 14px; padding: 4px 12px; border-radius: 6px; }
-.lede { max-width: 62ch; color: var(--hero-muted); font-size: 18px; margin: 22px 0 0; }
-.where { font-size: 14px; color: var(--hero-muted); text-align: right; line-height: 1.8; border-left: 1px solid var(--hero-line); padding-left: 20px; }
+.roles li { background: var(--navy-chip); border: 1px solid var(--navy-line); color: var(--on-navy); font-weight: 500; font-size: 14px; padding: 4px 12px; border-radius: 6px; }
+.lede { max-width: 62ch; color: var(--on-navy-muted); font-size: 18px; margin: 22px 0 0; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.btn { display: inline-block; padding: 10px 20px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 15px; }
-.btn-primary { background: var(--hero-ink); color: var(--hero-bg); }
-.btn-ghost { border: 1px solid var(--hero-line); color: var(--hero-ink); background: transparent; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 15px; }
+.btn-primary { background: var(--on-navy); color: var(--navy); }
+.btn-ghost { border: 1px solid var(--navy-line); color: var(--on-navy); background: transparent; }
 .btn:hover { opacity: .9; }
+.card-quick { border-left: 1px solid var(--navy-line); padding-left: 24px; display: grid; gap: 14px; font-size: 14px; color: var(--on-navy-muted); }
+.card-quick > div { display: flex; gap: 10px; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.card-quick .ico { color: var(--on-navy); }
+.social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.social-row a { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--navy-line); color: var(--on-navy); text-decoration: none; font-size: 16px; background: var(--navy-chip); }
+.social-row a:hover { background: var(--on-navy); color: var(--navy); }
 
-/* Ledger sections */
-section.acct { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding-block: 48px; border-bottom: 1px solid var(--rule); }
-.acct-label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; }
+/* Sections */
+section.acct { display: grid; grid-template-columns: 210px 1fr; gap: 36px; padding-block: 56px; border-bottom: 1px solid var(--rule); scroll-margin-top: 70px; }
+section.acct:last-of-type { border-bottom: 0; }
+.acct-label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); align-self: start; }
 .acct-label .code { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
 .acct-label h2 { font-size: 22px; margin-top: 6px; font-weight: 600; padding-top: 10px; border-top: 2px solid var(--ink); }
 .acct-body { min-width: 0; display: grid; gap: 24px; }
 .acct-body p { margin: 0; max-width: 68ch; }
-
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.contact-item { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 4px; min-width: 0; }
-.contact-item .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.contact-item .v { font-family: var(--font-mono); font-size: 15px; overflow-wrap: anywhere; user-select: all; }
-.copy { justify-self: start; margin-top: 6px; font: 500 13px var(--font-body); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
-.links a { border: 1px solid var(--rule); background: var(--surface); padding: 8px 14px; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px; }
-.links a span { color: var(--muted); font-weight: 400; }
-.sub { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin: 0 0 10px; color: var(--muted); }
+.sub { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; color: var(--muted); }
 
 /* Firm */
-.firm-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline; }
-.firm-head h3 { font-size: 26px; }
+.firm-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; align-items: baseline; }
+.firm-head h3 { font-size: 26px; font-weight: 600; }
 .tagline { color: var(--muted); font-size: 14px; font-style: italic; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.fact { padding: 16px; border-right: 1px solid var(--rule); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.fact { padding: 18px; border-right: 1px solid var(--rule); }
 .fact:last-child { border-right: 0; }
-.fact b { display: block; font-family: var(--font-display); font-size: 26px; color: var(--accent); }
+.fact b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--ink); }
 .fact span { font-size: 14px; color: var(--muted); }
-.services { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; }
-.services li { padding: 12px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.services { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.services li { padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
 .services b { display: block; font-weight: 600; }
 .services span { color: var(--muted); font-size: 14px; }
+.more { font-weight: 600; text-decoration: none; }
 
 /* Experience */
-.entry { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.entry { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding-top: 22px; border-top: 1px solid var(--rule); }
 .entry:first-child { border-top: 0; padding-top: 0; }
 .entry .date { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
-.entry h3 { font-size: 18px; }
+.entry h3 { font-size: 18px; font-weight: 600; }
 .entry .role { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 2px; }
-.entry ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink); }
+.entry ul { margin: 10px 0 0; padding-left: 18px; }
 .entry li { margin-bottom: 4px; }
 .entry li::marker { color: var(--muted); }
 .entry > div { min-width: 0; }
 
 /* Skills */
-.skills { display: grid; gap: 0; }
 .skill { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
 .skill:first-child { border-top: 0; padding-top: 0; }
 .skill b { font-weight: 600; }
 .skill span { color: var(--muted); min-width: 0; }
 
-/* Credentials table */
-.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+/* Credentials */
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 580px; font-size: 15px; }
 th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; background: var(--bg); }
 td.d { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
-.status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
 .status.done { background: var(--accent-soft); color: var(--accent); }
 .status.prog { border: 1px solid var(--rule); color: var(--muted); }
 td small { color: var(--muted); display: block; }
-
-.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .kv div { display: grid; gap: 2px; }
 .kv .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 
-footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
+/* Contact */
+.contact-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.list { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--rule); }
+.row:first-child { border-top: 0; }
+.row .badge { width: 36px; height: 36px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.row .txt { min-width: 0; display: grid; }
+.row .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.row .v { font-family: var(--font-mono); font-size: 14.5px; overflow-wrap: anywhere; color: var(--ink); }
+.row .v.plain { font-family: var(--font-body); }
+a.row { text-decoration: none; color: inherit; }
+a.row:hover { background: var(--bg); }
+.row .go { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.copy { font: 500 13px var(--font-body); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
 
-@media (max-width: 760px) {
-  .hero { padding-block: 40px 32px; }
+/* Footer */
+footer { background: var(--navy); color: var(--on-navy-muted); padding-block: 44px 36px; font-size: 14px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.foot-grid > div { min-width: 0; }
+footer h4 { color: var(--on-navy); font-family: var(--font-display); font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+footer a { color: var(--on-navy-muted); text-decoration: none; }
+footer a:hover { color: var(--on-navy); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.foot-base { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--navy-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 860px) {
+  .menu { display: none; }
   .hero-grid { grid-template-columns: 1fr; }
-  .where { text-align: left; border-left: 0; padding-left: 0; }
-  section.acct { grid-template-columns: 1fr; gap: 16px; padding-block: 36px; }
+  .card-quick { border-left: 0; padding-left: 0; border-top: 1px solid var(--navy-line); padding-top: 20px; }
+  section.acct { grid-template-columns: 1fr; gap: 18px; padding-block: 40px; }
   .acct-label { position: static; }
+  .contact-cols { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding-block: 40px 36px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .fact { border-bottom: 1px solid var(--rule); }
+  .fact:nth-child(2n) { border-right: 0; }
+  .fact:nth-last-child(-n+2) { border-bottom: 0; }
+  .services { grid-template-columns: 1fr; }
   .entry { grid-template-columns: 1fr; gap: 4px; }
   .skill { grid-template-columns: 1fr; gap: 2px; }
-  .fact { border-right: 0; border-bottom: 1px solid var(--rule); }
-  .fact:last-child { border-bottom: 0; }
+  .kv { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
-<header class="hero">
+<nav class="topbar" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono-mark">MS</span>Muhammad Sajjad</a>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#business">Business</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Credentials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -178,15 +230,22 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
         </ul>
         <p class="lede">I help entrepreneurs and small businesses in Pakistan, the UK and the US set up companies, keep clean books and stay compliant with tax authorities, without confusion or missed deadlines.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://wa.me/923230270262" target="_blank" rel="noopener">WhatsApp me</a>
-          <a class="btn btn-ghost" href="https://grashietechnologix.com" target="_blank" rel="noopener">Visit grashietechnologix.com</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-sajjad-3ba4352a2/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-primary" href="https://wa.me/923230270262" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book a free consultation</a>
+          <a class="btn btn-ghost" href="https://grashietechnologix.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> grashietechnologix.com</a>
         </div>
       </div>
-      <div class="where">
-        Johar Town, Lahore<br>
-        Punjab, Pakistan<br>
-        Remote · UK &amp; US hours
+      <div class="card-quick">
+        <div><span class="ico"><i class="fa-solid fa-location-dot"></i></span>Johar Town, Lahore, Pakistan</div>
+        <div><span class="ico"><i class="fa-solid fa-phone"></i></span><span class="mono">+92 323 0270262</span></div>
+        <div><span class="ico"><i class="fa-solid fa-envelope"></i></span><span class="mono">sajjadahmed123.ca@gmail.com</span></div>
+        <div><span class="ico"><i class="fa-solid fa-clock"></i></span>Remote · UK &amp; US hours</div>
+        <div class="social-row" aria-label="Social media">
+          <a href="https://www.linkedin.com/in/muhammad-sajjad-3ba4352a2/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.facebook.com/ca.msajjad0270262" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/ca.sajjad1225/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@sajjadahmed0270262" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/923230270262" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
       </div>
     </div>
   </div>
@@ -195,65 +254,15 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
 <main class="wrap">
 
   <section class="acct" id="about">
-    <div class="acct-label"><div class="code">PROFILE</div><h2>About</h2></div>
+    <div class="acct-label"><div class="code">Profile</div><h2>About</h2></div>
     <div class="acct-body">
       <p>CA Finalist (ICAP) with practical experience in bookkeeping, UK VAT, Pakistan taxation and company registration in Pakistan, the UK and the US. I trained at M Khubaib &amp; Co Chartered Accountants, where I kept books for multiple clients, ran monthly bank reconciliations, prepared sales tax and income tax returns and drafted IFRS financial statements for partner review.</p>
       <p>Before moving into accounts, I spent four years in client-facing roles with US and international businesses, which taught me to work to their deadlines and keep them updated in writing. In 2025 I founded Grashie Technologix to bring this work together under one roof. Day-to-day work is in Xero, QuickBooks Online and Excel.</p>
     </div>
   </section>
 
-  <section class="acct" id="contact">
-    <div class="acct-label"><div class="code">CONTACT</div><h2>Get in touch</h2></div>
-    <div class="acct-body">
-      <div class="contact-grid">
-        <div class="contact-item">
-          <span class="k">Phone &amp; WhatsApp</span>
-          <span class="v" id="c-phone">+92 323 0270262</span>
-          <button class="copy" type="button" data-copy="c-phone">Copy</button>
-        </div>
-        <div class="contact-item">
-          <span class="k">Personal email</span>
-          <span class="v" id="c-mail">sajjadahmed123.ca@gmail.com</span>
-          <button class="copy" type="button" data-copy="c-mail">Copy</button>
-        </div>
-        <div class="contact-item">
-          <span class="k">Business email</span>
-          <span class="v" id="c-biz">grashietechnologix@gmail.com</span>
-          <button class="copy" type="button" data-copy="c-biz">Copy</button>
-        </div>
-        <div class="contact-item">
-          <span class="k">Office phone</span>
-          <span class="v" id="c-office">0311-4419095</span>
-          <button class="copy" type="button" data-copy="c-office">Copy</button>
-        </div>
-      </div>
-      <div class="contact-item">
-        <span class="k">Office</span>
-        <span class="v" style="font-family: var(--font-body);">House #2, Street #3, Umar Garden, near Jinnah Hospital, Johar Town, Lahore 54782, Pakistan</span>
-      </div>
-      <div>
-        <p class="sub">Personal profiles</p>
-        <div class="links">
-          <a href="https://www.linkedin.com/in/muhammad-sajjad-3ba4352a2/" target="_blank" rel="noopener">LinkedIn <span>muhammad-sajjad</span></a>
-          <a href="https://www.facebook.com/ca.msajjad0270262" target="_blank" rel="noopener">Facebook <span>ca.msajjad0270262</span></a>
-          <a href="https://www.instagram.com/ca.sajjad1225/" target="_blank" rel="noopener">Instagram <span>@ca.sajjad1225</span></a>
-          <a href="https://www.tiktok.com/@sajjadahmed0270262" target="_blank" rel="noopener">TikTok <span>@sajjadahmed0270262</span></a>
-        </div>
-      </div>
-      <div>
-        <p class="sub">Grashie Technologix</p>
-        <div class="links">
-          <a href="https://grashietechnologix.com" target="_blank" rel="noopener">Website <span>grashietechnologix.com</span></a>
-          <a href="https://www.linkedin.com/company/107357107/" target="_blank" rel="noopener">LinkedIn <span>company page</span></a>
-          <a href="https://www.facebook.com/profile.php?id=61576356329937" target="_blank" rel="noopener">Facebook <span>company page</span></a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Grashie%20Technologix&amp;query_place_id=ChIJk3ZbXQcDGTkR1Dwfr2d4_1E" target="_blank" rel="noopener">Google <span>reviews &amp; map</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="acct" id="business">
-    <div class="acct-label"><div class="code">BUSINESS</div><h2>My firm</h2></div>
+    <div class="acct-label"><div class="code">Business</div><h2>My firm</h2></div>
     <div class="acct-body">
       <div class="firm-head">
         <h3>Grashie Technologix (SMC-Pvt.) Ltd.</h3>
@@ -264,7 +273,7 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
         <div class="fact"><b class="mono">3 days</b><span>Company registration</span></div>
         <div class="fact"><b class="mono">3</b><span>Countries: PK, UK, US</span></div>
         <div class="fact"><b class="mono">10+</b><span>Business services</span></div>
-        <div class="fact"><b class="mono">4.9★</b><span>Google rating (22 reviews)</span></div>
+        <div class="fact"><b class="mono">4.9 / 5</b><span>Google rating, 22 reviews</span></div>
       </div>
       <ul class="services">
         <li><b>Company Registration (SECP)</b><span>SMC-Pvt Ltd, Private Limited, LLP, AOP and NPO registration.</span></li>
@@ -280,11 +289,12 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
         <li><b>Business Advisory &amp; Tax Planning</b><span>Tax planning and the right business structure for growth.</span></li>
         <li><b>Accounting Software</b><span>QuickBooks, Xero, Odoo, Zoho Books, Excel: setup, migration, training.</span></li>
       </ul>
+      <a class="more" href="https://grashietechnologix.com/services.html" target="_blank" rel="noopener">View full service details on grashietechnologix.com →</a>
     </div>
   </section>
 
   <section class="acct" id="experience">
-    <div class="acct-label"><div class="code">EXPERIENCE</div><h2>Work history</h2></div>
+    <div class="acct-label"><div class="code">Experience</div><h2>Work history</h2></div>
     <div class="acct-body">
       <div class="entry">
         <div class="date">2025 – Present</div>
@@ -368,9 +378,9 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="acct" id="skills">
-    <div class="acct-label"><div class="code">SKILLS</div><h2>What I do</h2></div>
+    <div class="acct-label"><div class="code">Skills</div><h2>What I do</h2></div>
     <div class="acct-body">
-      <div class="skills">
+      <div>
         <div class="skill"><b>Bookkeeping</b><span>Sales and purchase invoices, receipts and payments, expense coding, journals, chart of accounts setup, catch-up and cleanup of backlogged books</span></div>
         <div class="skill"><b>Reconciliations</b><span>Bank and credit card, inter-company, control accounts, Stripe, PayPal, Shopify and Amazon clearing accounts, suspense accounts</span></div>
         <div class="skill"><b>AP / AR</b><span>Supplier and customer ledgers, aged debtors and creditors, payment runs, credit control</span></div>
@@ -385,7 +395,7 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="acct" id="education">
-    <div class="acct-label"><div class="code">CREDENTIALS</div><h2>Education &amp; certificates</h2></div>
+    <div class="acct-label"><div class="code">Credentials</div><h2>Education &amp; certificates</h2></div>
     <div class="acct-body">
       <div class="table-scroll">
         <table>
@@ -412,10 +422,82 @@ footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
     </div>
   </section>
 
+  <section class="acct" id="contact">
+    <div class="acct-label"><div class="code">Contact</div><h2>Get in touch</h2></div>
+    <div class="acct-body">
+      <div class="contact-cols">
+        <div>
+          <p class="sub">Direct contact</p>
+          <div class="list">
+            <div class="row"><span class="badge"><i class="fa-brands fa-whatsapp"></i></span><span class="txt"><span class="k">Phone &amp; WhatsApp</span><span class="v" id="c-phone">+92 323 0270262</span></span><button class="copy" type="button" data-copy="c-phone">Copy</button></div>
+            <div class="row"><span class="badge"><i class="fa-solid fa-envelope"></i></span><span class="txt"><span class="k">Personal email</span><span class="v" id="c-mail">sajjadahmed123.ca@gmail.com</span></span><button class="copy" type="button" data-copy="c-mail">Copy</button></div>
+            <div class="row"><span class="badge"><i class="fa-solid fa-briefcase"></i></span><span class="txt"><span class="k">Business email</span><span class="v" id="c-biz">grashietechnologix@gmail.com</span></span><button class="copy" type="button" data-copy="c-biz">Copy</button></div>
+            <div class="row"><span class="badge"><i class="fa-solid fa-phone"></i></span><span class="txt"><span class="k">Office phone</span><span class="v" id="c-office">0311-4419095</span></span><button class="copy" type="button" data-copy="c-office">Copy</button></div>
+            <div class="row"><span class="badge"><i class="fa-solid fa-location-dot"></i></span><span class="txt"><span class="k">Office</span><span class="v plain">House #2, Street #3, Umar Garden, near Jinnah Hospital, Johar Town, Lahore 54782, Pakistan</span></span><span></span></div>
+          </div>
+        </div>
+        <div>
+          <p class="sub">Social media</p>
+          <div class="list">
+            <a class="row" href="https://www.linkedin.com/in/muhammad-sajjad-3ba4352a2/" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-linkedin-in"></i></span><span class="txt"><span class="k">LinkedIn</span><span class="v">muhammad-sajjad-3ba4352a2</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://www.facebook.com/ca.msajjad0270262" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-facebook-f"></i></span><span class="txt"><span class="k">Facebook</span><span class="v">ca.msajjad0270262</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://www.instagram.com/ca.sajjad1225/" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-instagram"></i></span><span class="txt"><span class="k">Instagram</span><span class="v">@ca.sajjad1225</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://www.tiktok.com/@sajjadahmed0270262" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-tiktok"></i></span><span class="txt"><span class="k">TikTok</span><span class="v">@sajjadahmed0270262</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://wa.me/923230270262" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-whatsapp"></i></span><span class="txt"><span class="k">WhatsApp</span><span class="v">+92 323 0270262</span></span><span class="go">Chat ↗</span></a>
+          </div>
+          <p class="sub" style="margin-top: 22px;">Grashie Technologix</p>
+          <div class="list">
+            <a class="row" href="https://grashietechnologix.com" target="_blank" rel="noopener"><span class="badge"><i class="fa-solid fa-globe"></i></span><span class="txt"><span class="k">Website</span><span class="v">grashietechnologix.com</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://www.linkedin.com/company/107357107/" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-linkedin-in"></i></span><span class="txt"><span class="k">LinkedIn</span><span class="v">Company page</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://www.facebook.com/profile.php?id=61576356329937" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-facebook-f"></i></span><span class="txt"><span class="k">Facebook</span><span class="v">Company page</span></span><span class="go">Open ↗</span></a>
+            <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=Grashie%20Technologix&amp;query_place_id=ChIJk3ZbXQcDGTkR1Dwfr2d4_1E" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-google"></i></span><span class="txt"><span class="k">Google Business</span><span class="v">Reviews &amp; map</span></span><span class="go">Open ↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap">Muhammad Sajjad · Founder &amp; CEO, Grashie Technologix · Lahore, Pakistan</div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Muhammad Sajjad</h4>
+        <p style="margin:0 0 14px;">Founder &amp; CEO, Grashie Technologix · CA Finalist (ICAP). Company registration, bookkeeping and tax for Pakistan, the UK and the US.</p>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/muhammad-sajjad-3ba4352a2/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.facebook.com/ca.msajjad0270262" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/ca.sajjad1225/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@sajjadahmed0270262" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/923230270262" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>On this page</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#business">Grashie Technologix</a></li>
+          <li><a href="#experience">Work history</a></li>
+          <li><a href="#education">Education &amp; certificates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li class="mono">+92 323 0270262</li>
+          <li class="mono" style="overflow-wrap:anywhere;">sajjadahmed123.ca@gmail.com</li>
+          <li>Johar Town, Lahore, Pakistan</li>
+          <li><a href="https://grashietechnologix.com" target="_blank" rel="noopener">grashietechnologix.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Muhammad Sajjad. All rights reserved.</span>
+      <span>Lahore, Pakistan</span>
+    </div>
+  </div>
 </footer>
 
 <script>
