@@ -31,6 +31,12 @@
   --on-navy-muted: #b8c4d9;
   --navy-chip: rgba(255,255,255,0.10);
   --navy-line: rgba(255,255,255,0.22);
+  --hero-grad: linear-gradient(125deg, #0f1f3d 0%, #1e3a8a 50%, #0e7490 100%);
+  --c1: #2563eb; --c1-soft: #e6eefe;
+  --c2: #0d9488; --c2-soft: #e0f5f2;
+  --c3: #d97706; --c3-soft: #fdf1df;
+  --c4: #7c3aed; --c4-soft: #f0e9fe;
+  --c5: #16a34a; --c5-soft: #e3f6e9;
   --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -41,6 +47,10 @@
     --rule: #22304a; --accent: #7aa2f7; --accent-soft: #17264a;
     --navy: #0a1730; --on-navy: #ffffff; --on-navy-muted: #a9b6cf;
     --navy-chip: rgba(255,255,255,0.08); --navy-line: rgba(255,255,255,0.18);
+    --hero-grad: linear-gradient(125deg, #0a1730 0%, #1e3a8a 55%, #0f5f73 100%);
+    --c1: #6b9cff; --c1-soft: #16254a; --c2: #2dd4bf; --c2-soft: #0f2e2c;
+    --c3: #fbbf24; --c3-soft: #33270e; --c4: #a78bfa; --c4-soft: #261b45;
+    --c5: #4ade80; --c5-soft: #11301d;
     color-scheme: dark;
   }
 }
@@ -49,6 +59,10 @@
   --rule: #22304a; --accent: #7aa2f7; --accent-soft: #17264a;
   --navy: #0a1730; --on-navy: #ffffff; --on-navy-muted: #a9b6cf;
   --navy-chip: rgba(255,255,255,0.08); --navy-line: rgba(255,255,255,0.18);
+  --hero-grad: linear-gradient(125deg, #0a1730 0%, #1e3a8a 55%, #0f5f73 100%);
+  --c1: #6b9cff; --c1-soft: #16254a; --c2: #2dd4bf; --c2-soft: #0f2e2c;
+  --c3: #fbbf24; --c3-soft: #33270e; --c4: #a78bfa; --c4-soft: #261b45;
+  --c5: #4ade80; --c5-soft: #11301d;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -78,7 +92,8 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 .menu a:hover { color: var(--on-navy); background: var(--navy-chip); }
 
 /* Masthead */
-.hero { padding-block: 56px 52px; background: var(--navy); color: var(--on-navy); }
+.hero { padding-block: 56px 52px; background: radial-gradient(ellipse 60% 80% at 85% 20%, rgba(45,212,191,0.22), transparent 70%), radial-gradient(ellipse 50% 70% at 10% 100%, rgba(124,58,237,0.25), transparent 70%), var(--hero-grad); color: var(--on-navy); }
+.hero h1 .hl { background: linear-gradient(90deg, #ffffff 0%, #a5f3fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-grid { display: grid; grid-template-columns: 1fr 290px; gap: 40px; align-items: end; }
 .hero-grid > div { min-width: 0; }
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--on-navy-muted); }
@@ -96,7 +111,18 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 .card-quick .ico { color: var(--on-navy); }
 .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .social-row a { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--navy-line); color: var(--on-navy); text-decoration: none; font-size: 16px; background: var(--navy-chip); }
-.social-row a:hover { background: var(--on-navy); color: var(--navy); }
+.social-row a { border: 0; color: #ffffff; transition: transform .15s ease; }
+.social-row a:hover { transform: translateY(-2px); }
+a[href*="linkedin.com"] { --brand: #0a66c2; }
+a[href*="facebook.com"] { --brand: #1877f2; }
+a[href*="instagram.com"] { --brand: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); }
+a[href*="tiktok.com"] { --brand: linear-gradient(135deg, #25f4ee 0%, #111111 35%, #111111 65%, #fe2c55 100%); }
+a[href*="wa.me"] { --brand: #25d366; }
+a[href*="google.com"] { --brand: linear-gradient(135deg, #4285f4, #34a853 40%, #fbbc05 70%, #ea4335); }
+a[href*="grashietechnologix.com"] { --brand: linear-gradient(135deg, #1e3a8a, #0e7490); }
+.social-row a { background: var(--brand); }
+a.row .badge { background: var(--brand, var(--accent-soft)); color: #ffffff; }
+.btn-primary .svg-inline--fa { color: #25d366; }
 
 /* Sections */
 section.acct { display: grid; grid-template-columns: 210px 1fr; gap: 36px; padding-block: 56px; border-bottom: 1px solid var(--rule); scroll-margin-top: 70px; }
@@ -105,6 +131,13 @@ section.acct:last-of-type { border-bottom: 0; }
 .acct-label .code { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
 .acct-label h2 { font-size: 22px; margin-top: 6px; font-weight: 600; padding-top: 10px; border-top: 2px solid var(--ink); }
 .acct-body { min-width: 0; display: grid; gap: 24px; }
+main section.acct:nth-of-type(5n+1) { --sec: var(--c1); }
+main section.acct:nth-of-type(5n+2) { --sec: var(--c2); }
+main section.acct:nth-of-type(5n+3) { --sec: var(--c4); }
+main section.acct:nth-of-type(5n+4) { --sec: var(--c3); }
+main section.acct:nth-of-type(5n+5) { --sec: var(--c5); }
+.acct-label h2 { border-top-color: var(--sec) !important; border-top-width: 3px !important; }
+.acct-label .code { color: var(--sec) !important; }
 .acct-body p { margin: 0; max-width: 68ch; }
 .sub { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; color: var(--muted); }
 
@@ -117,6 +150,16 @@ section.acct:last-of-type { border-bottom: 0; }
 .fact:last-child { border-right: 0; }
 .fact b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--ink); }
 .fact span { font-size: 14px; color: var(--muted); }
+.fact:nth-child(1) { background: var(--c1-soft); } .fact:nth-child(1) b { color: var(--c1); }
+.fact:nth-child(2) { background: var(--c2-soft); } .fact:nth-child(2) b { color: var(--c2); }
+.fact:nth-child(3) { background: var(--c4-soft); } .fact:nth-child(3) b { color: var(--c4); }
+.fact:nth-child(4) { background: var(--c3-soft); } .fact:nth-child(4) b { color: var(--c3); }
+.services li { position: relative; padding-left: 20px !important; }
+.services li::before { content: ""; position: absolute; left: 0; top: 21px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.services li:nth-child(4n+1) { --dot: var(--c1); }
+.services li:nth-child(4n+2) { --dot: var(--c2); }
+.services li:nth-child(4n+3) { --dot: var(--c4); }
+.services li:nth-child(4n+4) { --dot: var(--c3); }
 .services { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .services li { padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
 .services b { display: block; font-weight: 600; }
@@ -133,6 +176,17 @@ section.acct:last-of-type { border-bottom: 0; }
 .entry li { margin-bottom: 4px; }
 .entry li::marker { color: var(--muted); }
 .entry > div { min-width: 0; }
+.entry .date { align-self: start; justify-self: start; padding: 2px 10px !important; border-radius: 6px; background: var(--ec-soft); color: var(--ec) !important; font-weight: 500; }
+.entry .role { color: var(--ec) !important; }
+.entry:nth-child(5n+1) { --ec: var(--c1); --ec-soft: var(--c1-soft); }
+.entry:nth-child(5n+2) { --ec: var(--c2); --ec-soft: var(--c2-soft); }
+.entry:nth-child(5n+3) { --ec: var(--c4); --ec-soft: var(--c4-soft); }
+.entry:nth-child(5n+4) { --ec: var(--c3); --ec-soft: var(--c3-soft); }
+.entry:nth-child(5n+5) { --ec: var(--c5); --ec-soft: var(--c5-soft); }
+.skill b { color: var(--sk); }
+.skill:nth-child(5n+1) { --sk: var(--c1); } .skill:nth-child(5n+2) { --sk: var(--c2); }
+.skill:nth-child(5n+3) { --sk: var(--c4); } .skill:nth-child(5n+4) { --sk: var(--c3); }
+.skill:nth-child(5n+5) { --sk: var(--c5); }
 
 /* Skills */
 .skill { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
@@ -149,7 +203,17 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 td.d { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 .status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
 .status.done { background: var(--accent-soft); color: var(--accent); }
-.status.prog { border: 1px solid var(--rule); color: var(--muted); }
+.status.prog { background: var(--c3-soft); color: var(--c3); }
+.status.done { background: var(--c5-soft); color: var(--c5); }
+.status.award { background: var(--c1-soft); color: var(--c1); }
+.status.pass { background: var(--c2-soft); color: var(--c2); }
+th { border-bottom: 2px solid var(--c1) !important; }
+.row .badge { background: var(--rb, var(--accent-soft)); color: var(--rc, var(--accent)); }
+.list > .row:nth-child(5n+1) { --rb: var(--c5-soft); --rc: var(--c5); }
+.list > .row:nth-child(5n+2) { --rb: var(--c1-soft); --rc: var(--c1); }
+.list > .row:nth-child(5n+3) { --rb: var(--c4-soft); --rc: var(--c4); }
+.list > .row:nth-child(5n+4) { --rb: var(--c2-soft); --rc: var(--c2); }
+.list > .row:nth-child(5n+5) { --rb: var(--c3-soft); --rc: var(--c3); }
 td small { color: var(--muted); display: block; }
 .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .kv div { display: grid; gap: 2px; }
@@ -171,7 +235,8 @@ a.row:hover { background: var(--bg); }
 .copy { font: 500 13px var(--font-body); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
 
 /* Footer */
-footer { background: var(--navy); color: var(--on-navy-muted); padding-block: 44px 36px; font-size: 14px; }
+footer { background: linear-gradient(90deg, var(--c1), var(--c2), var(--c4), var(--c3)) top / 100% 4px no-repeat, var(--navy); color: var(--on-navy-muted); padding-block: 48px 36px; font-size: 14px; }
+.mono-mark { background: linear-gradient(135deg, #2563eb, #0d9488) !important; border: 0 !important; color: #ffffff; }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
 .foot-grid > div { min-width: 0; }
 footer h4 { color: var(--on-navy); font-family: var(--font-display); font-size: 15px; font-weight: 600; margin: 0 0 12px; }
@@ -222,7 +287,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Accounts · Tax · Company Formation</div>
-        <h1>Muhammad Sajjad</h1>
+        <h1>Muhammad <span class="hl">Sajjad</span></h1>
         <ul class="roles">
           <li>Founder &amp; CEO, Grashie Technologix</li>
           <li>CA Finalist (ICAP)</li>
@@ -404,11 +469,11 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
             <tr><td class="d">Ongoing</td><td>Chartered Accountancy (CA Finalist)</td><td>ICAP</td><td><span class="status prog">In progress</span></td></tr>
             <tr><td class="d">Dec 2025</td><td>Freelancing Course, DigiSkills Training Program (DSTP 3.0, Batch 01, Aug–Nov 2025)<small>Certificate ID 37YNDKNMK · verify at <a href="https://digiskills.pk/verify" target="_blank" rel="noopener">digiskills.pk/verify</a></small></td><td>DigiSkills.pk · Ministry of IT &amp; Telecom · Virtual University</td><td><span class="status done">Completed</span></td></tr>
             <tr><td class="d">Oct 2025</td><td>Hands-on Course on Microsoft Office (session Aug–Oct 2025)</td><td>ICAP · Saylani School of Business &amp; Islamic Leadership</td><td><span class="status done">Completed</span></td></tr>
-            <tr><td class="d">Apr 2025</td><td>Certificate in Accounting and Finance (CAF)<small>Advanced Financial Accounting, Tax Practices, Cost &amp; Management Accounting, Audit &amp; Assurance</small></td><td>ICAP</td><td><span class="status done">Awarded</span></td></tr>
-            <tr><td class="d">Dec 2019</td><td>Presentation &amp; Communication Skills Course (PCSC), Writing Skills Test</td><td>ICAP</td><td><span class="status done">Passed</span></td></tr>
-            <tr><td class="d">Mar 2018</td><td>Assessment of Fundamental Competencies (AFC)</td><td>ICAP</td><td><span class="status done">Passed</span></td></tr>
-            <tr><td class="d">2017</td><td>FSc (Pre-Medical) · <span class="mono">76.45%</span></td><td>Govt. Degree College, Lodhran · BISE Multan</td><td><span class="status done">Passed</span></td></tr>
-            <tr><td class="d">2015</td><td>Matriculation (Science) · <span class="mono">84.36%</span></td><td>Govt. High School Chak Himta, Lodhran · BISE Multan</td><td><span class="status done">Passed</span></td></tr>
+            <tr><td class="d">Apr 2025</td><td>Certificate in Accounting and Finance (CAF)<small>Advanced Financial Accounting, Tax Practices, Cost &amp; Management Accounting, Audit &amp; Assurance</small></td><td>ICAP</td><td><span class="status award">Awarded</span></td></tr>
+            <tr><td class="d">Dec 2019</td><td>Presentation &amp; Communication Skills Course (PCSC), Writing Skills Test</td><td>ICAP</td><td><span class="status pass">Passed</span></td></tr>
+            <tr><td class="d">Mar 2018</td><td>Assessment of Fundamental Competencies (AFC)</td><td>ICAP</td><td><span class="status pass">Passed</span></td></tr>
+            <tr><td class="d">2017</td><td>FSc (Pre-Medical) · <span class="mono">76.45%</span></td><td>Govt. Degree College, Lodhran · BISE Multan</td><td><span class="status pass">Passed</span></td></tr>
+            <tr><td class="d">2015</td><td>Matriculation (Science) · <span class="mono">84.36%</span></td><td>Govt. High School Chak Himta, Lodhran · BISE Multan</td><td><span class="status pass">Passed</span></td></tr>
             <tr><td class="d">—</td><td>Xero Advisor Certification</td><td>Xero</td><td><span class="status prog">In progress</span></td></tr>
             <tr><td class="d">—</td><td>QuickBooks Online ProAdvisor Certification</td><td>Intuit</td><td><span class="status prog">In progress</span></td></tr>
           </tbody>
