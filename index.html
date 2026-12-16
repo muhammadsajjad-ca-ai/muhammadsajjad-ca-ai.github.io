@@ -280,6 +280,30 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .foot-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Nav highlights */
+.menu a.hot { color: #fff; font-weight: 600; }
+.menu a.cert { background: linear-gradient(135deg,#2563eb,#7c3aed); }
+.menu a.soc { background: linear-gradient(135deg,#0d9488,#16a34a); }
+.menu a.hot:hover { filter: brightness(1.12); color: #fff; }
+#social { scroll-margin-top: 80px; }
+@media (max-width: 860px) {
+  .topbar .wrap { flex-wrap: wrap; row-gap: 8px; }
+  .menu { display: flex; width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .menu a { white-space: nowrap; flex: none; }
+  section.acct { scroll-margin-top: 120px; } #social { scroll-margin-top: 120px; }
+}
+/* Colourful direct contact */
+.list.direct > .row:nth-child(1) { --dc: #25d366; }
+.list.direct > .row:nth-child(2) { --dc: #ea4335; }
+.list.direct > .row:nth-child(3) { --dc: #2563eb; }
+.list.direct > .row:nth-child(4) { --dc: #7c3aed; }
+.list.direct > .row:nth-child(5) { --dc: #d97706; }
+.list.direct > .row { box-shadow: inset 4px 0 0 var(--dc); background: color-mix(in srgb, var(--dc) 7%, var(--surface)); }
+.list.direct > .row .badge { background: var(--dc); color: #fff; }
+.list.direct > .row .k { color: var(--dc); font-weight: 700; }
+.list.direct > .row .copy { color: var(--dc); border-color: color-mix(in srgb, var(--dc) 45%, transparent); font-weight: 600; }
+.list.direct > .row .copy:hover { background: var(--dc); color: #fff; }
 </style>
 
 <nav class="topbar" aria-label="Main">
@@ -289,7 +313,8 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
       <a href="#about">About</a>
       <a href="#business">Business</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Credentials</a>
+      <a class="hot cert" href="#education"><i class="fa-solid fa-award"></i> Education &amp; Certificates</a>
+      <a class="hot soc" href="#social"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -508,7 +533,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
       <div class="contact-cols">
         <div>
           <p class="sub">Direct contact</p>
-          <div class="list">
+          <div class="list direct">
             <div class="row"><span class="badge"><i class="fa-brands fa-whatsapp"></i></span><span class="txt"><span class="k">Phone &amp; WhatsApp</span><span class="v" id="c-phone">+92 323 0270262</span></span><button class="copy" type="button" data-copy="c-phone">Copy</button></div>
             <div class="row"><span class="badge"><i class="fa-solid fa-envelope"></i></span><span class="txt"><span class="k">Personal email</span><span class="v" id="c-mail">sajjadahmed123.ca@gmail.com</span></span><button class="copy" type="button" data-copy="c-mail">Copy</button></div>
             <div class="row"><span class="badge"><i class="fa-solid fa-briefcase"></i></span><span class="txt"><span class="k">Business email</span><span class="v" id="c-biz">grashietechnologix@gmail.com</span></span><button class="copy" type="button" data-copy="c-biz">Copy</button></div>
@@ -516,7 +541,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
             <div class="row"><span class="badge"><i class="fa-solid fa-location-dot"></i></span><span class="txt"><span class="k">Office</span><span class="v plain">House #2, Street #3, Umar Garden, near Jinnah Hospital, Johar Town, Lahore 54782, Pakistan</span></span><span></span></div>
           </div>
         </div>
-        <div>
+        <div id="social">
           <p class="sub">Social media</p>
           <div class="list">
             <a class="row" href="https://www.linkedin.com/in/muhammad-sajjad-3ba4352a2/" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-linkedin-in"></i></span><span class="txt"><span class="k">LinkedIn</span><span class="v">muhammad-sajjad-3ba4352a2</span></span><span class="go">Open ↗</span></a>
