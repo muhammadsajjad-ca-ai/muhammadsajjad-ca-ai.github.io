@@ -165,6 +165,16 @@ main section.acct:nth-of-type(5n+5) { --sec: var(--c5); }
 .services b { display: block; font-weight: 600; }
 .services span { color: var(--muted); font-size: 14px; }
 .more { font-weight: 600; text-decoration: none; }
+a[href*="tally-expense-tracker"] { --brand: linear-gradient(135deg, #4f46e5, #9333ea); }
+.btn-app { color: #fff; background: linear-gradient(135deg, #4f46e5, #9333ea); border: 0; }
+.btn-app:hover { filter: brightness(1.1); }
+.product { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 22px; padding: 18px; border-radius: 12px; text-decoration: none; color: inherit; border: 1px solid var(--rule); background: linear-gradient(135deg, rgba(79,70,229,.08), rgba(147,51,234,.08)); box-shadow: inset 4px 0 0 #6d28d9; }
+.product:hover { background: linear-gradient(135deg, rgba(79,70,229,.14), rgba(147,51,234,.14)); }
+.product .pi { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 24px; background: linear-gradient(135deg, #312e81, #4f46e5 55%, #9333ea); }
+.product .pk { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6d28d9; }
+.product .pt { display: block; font-size: 18px; font-weight: 700; margin: 2px 0; }
+.product .pd { display: block; color: var(--muted); font-size: 14px; }
+.product .pg { display: inline-block; margin-top: 6px; font-weight: 600; color: #4f46e5; }
 
 /* Experience */
 .entry { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding-top: 22px; border-top: 1px solid var(--rule); }
@@ -342,6 +352,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         <div class="cta">
           <a class="btn btn-primary" href="https://wa.me/923230270262" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book a free consultation</a>
           <a class="btn btn-ghost" href="https://grashietechnologix.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> grashietechnologix.com</a>
+          <a class="btn btn-app" href="https://muhammadsajjad-ca-ai.github.io/tally-expense-tracker/" target="_blank" rel="noopener"><i class="fa-solid fa-mobile-screen-button"></i> Tally Expense Tracker App</a>
         </div>
       </div>
       <div class="card-quick">
@@ -400,6 +411,15 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         <li><b>Accounting Software</b><span>QuickBooks, Xero, Odoo, Zoho Books, Excel: setup, migration, training.</span></li>
       </ul>
       <a class="more" href="https://grashietechnologix.com/services.html" target="_blank" rel="noopener">View full service details on grashietechnologix.com →</a>
+      <a class="product" href="https://muhammadsajjad-ca-ai.github.io/tally-expense-tracker/" target="_blank" rel="noopener">
+        <span class="pi"><i class="fa-solid fa-wallet"></i></span>
+        <span>
+          <span class="pk">App by Grashie Technologix</span>
+          <span class="pt">Tally — Expense Tracker</span>
+          <span class="pd">Free app to track income, expenses and budgets across multiple banks, with PDF and Excel reports. Works offline, PIN-protected, and installs on any phone.</span>
+          <span class="pg">Open the app ↗</span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -414,6 +434,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
           <ul>
             <li>Founded and run a firm offering company registration, bookkeeping, tax and compliance services for clients in Pakistan, the UK and the US.</li>
             <li>Official partner support for Payoneer and Airwallex accounts.</li>
+            <li>Built and launched <a href="https://muhammadsajjad-ca-ai.github.io/tally-expense-tracker/" target="_blank" rel="noopener"><b>Tally — Expense Tracker</b></a>, a free income and expense tracking app for phones and computers.</li>
           </ul>
         </div>
       </div>
@@ -559,6 +580,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
           </div>
           <p class="sub" style="margin-top: 22px;">Grashie Technologix</p>
           <div class="list">
+            <a class="row" href="https://muhammadsajjad-ca-ai.github.io/tally-expense-tracker/" target="_blank" rel="noopener"><span class="badge"><i class="fa-solid fa-mobile-screen-button"></i></span><span class="txt"><span class="k">App</span><span class="v">Tally — Expense Tracker</span></span><span class="go">Open ↗</span></a>
             <a class="row" href="https://grashietechnologix.com" target="_blank" rel="noopener"><span class="badge"><i class="fa-solid fa-globe"></i></span><span class="txt"><span class="k">Website</span><span class="v">grashietechnologix.com</span></span><span class="go">Open ↗</span></a>
             <a class="row" href="https://www.linkedin.com/company/107357107/" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-linkedin-in"></i></span><span class="txt"><span class="k">LinkedIn</span><span class="v">Company page</span></span><span class="go">Open ↗</span></a>
             <a class="row" href="https://www.facebook.com/profile.php?id=61576356329937" target="_blank" rel="noopener"><span class="badge"><i class="fa-brands fa-facebook-f"></i></span><span class="txt"><span class="k">Facebook</span><span class="v">Company page</span></span><span class="go">Open ↗</span></a>
@@ -602,6 +624,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
           <li class="mono" style="overflow-wrap:anywhere;">sajjadahmed123.ca@gmail.com</li>
           <li>Johar Town, Lahore, Pakistan</li>
           <li><a href="https://grashietechnologix.com" target="_blank" rel="noopener">grashietechnologix.com</a></li>
+          <li><a href="https://muhammadsajjad-ca-ai.github.io/tally-expense-tracker/" target="_blank" rel="noopener">Tally Expense Tracker App</a></li>
         </ul>
       </div>
     </div>
